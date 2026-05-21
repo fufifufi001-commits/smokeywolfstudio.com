@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="200" height="200" fill="none">
+  <!-- Option 1: Geometric Wolf — Single-stroke angular mark.
+       Reads as a wolf head from afar; abstract diamond up close. -->
+  <rect width="64" height="64" rx="12" fill="#F4F1EB"/>
+
+  <!-- Ears: two sharp triangles -->
+  <path d="M14 22 L22 8 L26 22 Z" stroke="#14110D" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <path d="M38 22 L42 8 L50 22 Z" stroke="#14110D" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+
+  <!-- Face: diamond -->
+  <path d="M14 22 L32 18 L50 22 L42 44 L32 52 L22 44 Z"
+        stroke="#14110D" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="25" cy="30" r="1.8" fill="#14110D"/>
+  <circle cx="39" cy="30" r="1.8" fill="#14110D"/>
+
+  <!-- Snout accent -->
+  <path d="M28 40 L32 44 L36 40" stroke="#B85C1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

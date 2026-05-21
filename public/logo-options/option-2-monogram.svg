@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="200" height="200" fill="none">
+  <!-- Option 2: SW Monogram — Bold serif/grotesk hybrid with wolf-ear cuts.
+       Strongest "studio brand" feel; works at favicon size. -->
+  <rect width="64" height="64" rx="12" fill="#14110D"/>
+
+  <!-- S -->
+  <path d="M27 19
+           C 27 16, 23 14, 20 14
+           L 16 14
+           C 13 14, 11 16, 11 19
+           C 11 22, 13 24, 16 24
+           L 22 24
+           C 25 24, 27 26, 27 29
+           C 27 32, 25 34, 22 34
+           L 16 34
+           C 13 34, 11 32, 11 29"
+        stroke="#F4F1EB" stroke-width="3" stroke-linecap="square" fill="none"/>
+
+  <!-- W with wolf-ear-like sharp peaks -->
+  <path d="M33 38 L37 50 L41 42 L45 50 L49 38"
+        stroke="#F4F1EB" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+
+  <!-- Small sienna dot — the spark -->
+  <circle cx="52" cy="14" r="3" fill="#B85C1F"/>
+</svg>

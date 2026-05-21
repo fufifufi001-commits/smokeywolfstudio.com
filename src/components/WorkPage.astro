@@ -1,0 +1,35 @@
+---
+import WorkDetail from './WorkDetail.astro';
+import { getLang } from '../i18n/utils';
+import { getWork, getNeighbors } from '../data/works';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const work = getWork(slug);
+if (!work) throw new Error(`Work not found: ${slug}`);
+const { prev, next } = getNeighbors(slug);
+const links = (work.links ?? []).map((l) => ({ label: l.label[lang], href: l.href }));
+---
+
+<WorkDetail
+  id={work.id}
+  name={work.name}
+  tagline={work.tagline[lang]}
+  status={work.status}
+  category={work.category[lang]}
+  platform={work.platform[lang]}
+  year={work.year}
+  deviceFill={work.deviceFill}
+  deviceTextColor={work.deviceTextColor}
+  devicePreview={work.devicePreview}
+  intro={work.intro[lang]}
+  features={work.features[lang]}
+  story={work.story[lang]}
+  links={links}
+  storeUrls={work.storeUrls}
+  prev={prev ? { name: prev.name, slug: prev.slug } : undefined}
+  next={next ? { name: next.name, slug: next.slug } : undefined}
+  lang={lang}
+/>

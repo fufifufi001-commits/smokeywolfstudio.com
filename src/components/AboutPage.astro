@@ -1,0 +1,53 @@
+---
+import { strings } from '../i18n/strings';
+import { getLang } from '../i18n/utils';
+
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const s = strings[lang];
+---
+
+<section class="relative px-6 pt-16 md:px-10 md:pt-24">
+  <div class="mx-auto max-w-7xl">
+    <p class="eyebrow reveal reveal-1">{s.about.eyebrow}</p>
+
+    <h1 class="font-display reveal reveal-2 mt-6 text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-ink">
+      {s.about.title1}<br/>
+      <span class="text-sienna">{s.about.titleSpan}</span>
+    </h1>
+
+    <div class="hairline-strong mt-12"></div>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-3">
+        <p class="eyebrow">{s.about.sectionLabel}</p>
+      </div>
+
+      <div class="md:col-span-8 md:col-start-5">
+        <div class="prose-studio reveal reveal-3">
+          <p>{s.about.p1}</p>
+          <p>{s.about.p2}</p>
+
+          <h2>{s.about.h2Work}</h2>
+          <ul>
+            {s.about.workList.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <h2>{s.about.h2Stack}</h2>
+          <ul>
+            {s.about.stackList.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <h2>{s.about.h2Find}</h2>
+          <p>
+            {s.about.findA}
+            <a href="mailto:hello@smokeywolfstudio.com">hello@smokeywolfstudio.com</a>
+          </p>
+
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
+            {s.about.footerLine}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

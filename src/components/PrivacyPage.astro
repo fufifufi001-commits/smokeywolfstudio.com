@@ -1,0 +1,58 @@
+---
+import { strings } from '../i18n/strings';
+import { getLang } from '../i18n/utils';
+
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const s = strings[lang];
+---
+
+<section class="relative px-6 pt-16 md:px-10 md:pt-24">
+  <div class="mx-auto max-w-7xl">
+    <p class="eyebrow">{s.privacy.eyebrow}</p>
+
+    <h1 class="font-display mt-6 text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-ink">
+      {s.privacy.title}
+    </h1>
+
+    <p class="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
+      {s.privacy.lastUpdated}
+    </p>
+
+    <div class="hairline-strong mt-10"></div>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-3">
+        <p class="eyebrow">{s.privacy.summaryEyebrow}</p>
+        <p class="mt-3 text-graphite">{s.privacy.summary}</p>
+      </div>
+
+      <div class="md:col-span-8 md:col-start-5">
+        <div class="prose-studio">
+          <p>{s.privacy.p1}</p>
+
+          <h2>{s.privacy.h2Site}</h2>
+          <p>{s.privacy.site}</p>
+
+          <h2>{s.privacy.h2Email}</h2>
+          <p>
+            {s.privacy.emailA}
+            <a href="mailto:hello@smokeywolfstudio.com">hello@smokeywolfstudio.com</a>
+            {s.privacy.emailB}
+          </p>
+
+          <h2>{s.privacy.h2Apps}</h2>
+          <p>{s.privacy.apps}</p>
+
+          <h2>{s.privacy.h2Changes}</h2>
+          <p>{s.privacy.changes}</p>
+
+          <h2>{s.privacy.h2Contact}</h2>
+          <p>
+            {s.privacy.contactA}
+            <a href="mailto:hello@smokeywolfstudio.com">hello@smokeywolfstudio.com</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

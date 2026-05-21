@@ -1,0 +1,19 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import DownloadPage from '../../../components/DownloadPage.astro';
+import { works, getWork } from '../../../data/works';
+import { getLang } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return works.map((w) => ({ params: { slug: w.slug } }));
+}
+
+const { slug } = Astro.params;
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const work = getWork(slug as string);
+const title = `${work?.name ?? 'Download'} — Download · Smokey Wolf Studio`;
+---
+
+<Layout title={title} description={work?.tagline[lang]} active="home">
+  <DownloadPage slug={slug as string} />
+</Layout>

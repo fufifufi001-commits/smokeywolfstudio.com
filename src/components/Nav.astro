@@ -1,0 +1,44 @@
+---
+import { strings, type Lang } from '../i18n/strings';
+import { localePath, altPath } from '../i18n/utils';
+
+interface Props {
+  active?: 'work' | 'about' | 'home';
+  lang: Lang;
+}
+const { active = 'home', lang } = Astro.props;
+const s = strings[lang];
+const alt = altPath(Astro.url.pathname, lang);
+---
+
+<header class="relative z-20 border-b border-ink/8">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
+    <a href={localePath('/', lang)} class="group flex items-center gap-3" aria-label="Smokey Wolf Studio">
+      <img src="/logo-mark.png" alt="" width="128" height="128" class="h-32 w-32 transition-transform group-hover:scale-105" />
+      <span class="font-display text-[2.25rem] font-semibold tracking-tight text-ink">
+        Smokey Wolf <span class="text-muted font-normal">Studio</span>
+      </span>
+    </a>
+
+    <ul class="flex items-center gap-5 font-mono text-[1.08rem] uppercase tracking-[0.2em] md:gap-7">
+      <li>
+        <a href={`${localePath('/', lang)}#works`} class={`link-u ${active === 'work' ? 'active' : ''}`}>{s.nav.work}</a>
+      </li>
+      <li>
+        <a href={localePath('/about', lang)} class={`link-u ${active === 'about' ? 'active' : ''}`}>{s.nav.studio}</a>
+      </li>
+      <li class="hidden sm:block">
+        <a href="mailto:hello@smokeywolfstudio.com" class="link-u">{s.nav.contact}</a>
+      </li>
+      <li class="flex items-center gap-1.5 border-l border-ink/15 pl-4 text-[0.85rem]" aria-label={s.nav.langLabel}>
+        <span class={lang === 'tr' ? 'text-ink' : 'text-muted'} aria-current={lang === 'tr' ? 'true' : 'false'}>
+          {lang === 'tr' ? 'TR' : (<a href={alt.href} class="link-u">TR</a>)}
+        </span>
+        <span class="text-muted/50" aria-hidden="true">/</span>
+        <span class={lang === 'en' ? 'text-ink' : 'text-muted'} aria-current={lang === 'en' ? 'true' : 'false'}>
+          {lang === 'en' ? 'EN' : (<a href={alt.href} class="link-u">EN</a>)}
+        </span>
+      </li>
+    </ul>
+  </div>
+</header>

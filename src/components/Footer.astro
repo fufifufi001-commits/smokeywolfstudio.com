@@ -1,0 +1,49 @@
+---
+import { strings, type Lang } from '../i18n/strings';
+import { localePath } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang];
+const year = new Date().getFullYear();
+const copy = s.footer.copy.replace('{year}', String(year));
+---
+
+<footer class="relative z-10 mt-24 border-t border-ink/10 bg-paper">
+  <div class="mx-auto max-w-7xl px-6 py-14 md:px-10">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow">Smokey Wolf Studio</p>
+        <p class="font-display mt-4 text-3xl font-medium leading-tight text-ink md:text-4xl">
+          {s.footer.bigA}<br/>
+          <span class="text-sienna">{s.footer.bigSpan}</span>
+        </p>
+      </div>
+
+      <div class="md:col-span-3 md:col-start-7">
+        <p class="eyebrow mb-4">{s.footer.indexLabel}</p>
+        <ul class="space-y-2 text-[0.95rem]">
+          <li><a href={localePath('/', lang)} class="link-u">{s.footer.home}</a></li>
+          <li><a href={`${localePath('/', lang)}#works`} class="link-u">{s.footer.work}</a></li>
+          <li><a href={localePath('/about', lang)} class="link-u">{s.footer.studio}</a></li>
+          <li><a href={localePath('/privacy', lang)} class="link-u">{s.footer.privacy}</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="eyebrow mb-4">{s.footer.contactLabel}</p>
+        <ul class="space-y-2 text-[0.95rem]">
+          <li><a href="mailto:hello@smokeywolfstudio.com" class="link-u">hello@smokeywolfstudio.com</a></li>
+          <li class="text-muted">{s.footer.city}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hairline mt-14"></div>
+
+    <div class="mt-6 flex flex-col items-start justify-between gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted md:flex-row md:items-center">
+      <span>{copy}</span>
+      <span>{s.footer.built}</span>
+    </div>
+  </div>
+</footer>

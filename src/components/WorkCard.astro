@@ -1,0 +1,56 @@
+---
+import Device from './Device.astro';
+import { strings, type Lang } from '../i18n/strings';
+import { localePath } from '../i18n/utils';
+
+interface Props {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  category: string;
+  status: 'live' | 'beta' | 'review';
+  deviceFill: string;
+  deviceTextColor?: string;
+  devicePreview: string;
+  deviceImage?: string;
+  lang: Lang;
+}
+const { id, slug, name, tagline, category, status, deviceFill, deviceTextColor, devicePreview, deviceImage, lang } = Astro.props;
+const s = strings[lang];
+const statusLabel = s.workCard.status[status];
+---
+
+<a href={localePath(`/works/${slug}`, lang)} class="work-tile group block">
+  <div class="flex items-start justify-between">
+    <span class="eyebrow">{id}</span>
+    <span class="arrow font-mono text-[0.75rem] text-muted group-hover:text-sienna">↗</span>
+  </div>
+
+  <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+    <div>
+      <h3 class="font-display text-3xl font-semibold leading-tight tracking-tight text-ink md:text-4xl">
+        {name}
+      </h3>
+      <p class="mt-2 text-[1.05rem] text-graphite">
+        {tagline}
+      </p>
+
+      <div class="hairline mt-6 mb-4"></div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span class={`pill ${status === 'live' ? 'is-live' : ''}`}>
+          <span class="dot"></span>
+          {statusLabel}
+        </span>
+        <span class="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+          {category}
+        </span>
+      </div>
+    </div>
+
+    <div class="w-32 shrink-0 sm:w-36">
+      <Device name={name} tagline={devicePreview} fill={deviceFill} textColor={deviceTextColor} image={deviceImage} />
+    </div>
+  </div>
+</a>

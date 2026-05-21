@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PrivacyPage from '../components/PrivacyPage.astro';
+import { strings } from '../i18n/strings';
+import { getLang } from '../i18n/utils';
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const s = strings[lang];
+---
+
+<Layout
+  title={`${lang === 'tr' ? 'Gizlilik' : 'Privacy'} — Smokey Wolf Studio`}
+  description={s.privacy.summary}
+>
+  <PrivacyPage />
+</Layout>

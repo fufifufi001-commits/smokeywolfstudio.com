@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const options = [
+  {
+    id: 1,
+    name: 'Geometric Wolf · SVG',
+    file: '/logo-options/option-1-geometric-wolf.svg',
+    desc: 'Tek çizgi geometrik kurt yüzü. Hem kurt hem soyut elmas okunur. En tarafsız.',
+  },
+  {
+    id: 2,
+    name: 'SW Monogram · SVG',
+    file: '/logo-options/option-2-monogram.svg',
+    desc: 'Cesur SW monogram, W harfinin uçları kulak gibi. En "studio brand" hissi.',
+  },
+  {
+    id: 3,
+    name: 'Moon & Wolf · SVG',
+    file: '/logo-options/option-3-moon-wolf.svg',
+    desc: 'Ay halkası içinde ufak kurt silüeti + kor noktası. En anlatısal/şiirsel.',
+  },
+  {
+    id: 4,
+    name: 'Geometric Wolf · ComfyUI',
+    file: '/logo-options/comfy-1-geometric-wolf.png',
+    desc: 'Qwen Rapid AIO ile üretildi. Düşük-poligon kurt yüzü, sienna burun. Hazır kullanılabilir kalite.',
+  },
+  {
+    id: 5,
+    name: 'SW Monogram · ComfyUI',
+    file: '/logo-options/comfy-2-sw-monogram.png',
+    desc: 'Tipografi modeli karıştırmış, S+W harfleri üst üste binmiş. Kullanılabilir değil.',
+  },
+  {
+    id: 6,
+    name: 'Moon & Wolf · ComfyUI',
+    file: '/logo-options/comfy-3-moon-wolf.png',
+    desc: 'Daire + içinde kurt/köpek silüeti, kor noktası dışarıda. Şık ama biraz köpek olmuş.',
+  },
+  {
+    id: 7,
+    name: 'Wordmark · ComfyUI',
+    file: '/logo-options/comfy-4-wordmark.png',
+    desc: 'SMOKEY WOLF STUDIO düz tipografi + sienna ok aksanı. Harfler şaşırtıcı temiz.',
+  },
+];
+
+const sizes = [120, 64, 32, 16];
+---
+
+<Layout title="Logo Preview — Smokey Wolf Studio">
+  <section class="px-6 py-16 md:px-10 md:py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class="eyebrow">— Internal</p>
+      <h1 class="font-display mt-3 text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+        Logo options
+      </h1>
+      <p class="mt-4 max-w-2xl text-graphite">
+        Üç farklı logo yönü. Her birini farklı boyutlarda ve hem açık hem koyu zeminde göreceksin.
+        Hangisini istersen söyle, siteye onu bağlayalım.
+      </p>
+
+      <div class="mt-12 space-y-16">
+        {options.map((opt) => (
+          <div>
+            <div class="flex items-end justify-between border-b border-ink/10 pb-4">
+              <div>
+                <p class="eyebrow">Option {opt.id}</p>
+                <h2 class="font-display mt-1 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+                  {opt.name}
+                </h2>
+              </div>
+              <p class="hidden max-w-sm text-right text-sm text-graphite md:block">
+                {opt.desc}
+              </p>
+            </div>
+
+            <p class="mt-3 text-sm text-graphite md:hidden">{opt.desc}</p>
+
+            <div class="mt-8 grid gap-6 sm:grid-cols-2">
+              <!-- On bone -->
+              <div class="rounded-xl border border-ink/10 bg-bone p-8">
+                <p class="eyebrow mb-6">On bone (light)</p>
+                <div class="flex items-end gap-6">
+                  {sizes.map((s) => (
+                    <div class="flex flex-col items-center gap-2">
+                      <img src={opt.file} alt={`${opt.name} ${s}px`} width={s} height={s} style={`width: ${s}px; height: ${s}px;`} />
+                      <span class="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted">{s}px</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <!-- On ink -->
+              <div class="rounded-xl border border-ink/10 bg-ink p-8">
+                <p class="eyebrow mb-6" style="color: #8B847A;">On ink (dark)</p>
+                <div class="flex items-end gap-6">
+                  {sizes.map((s) => (
+                    <div class="flex flex-col items-center gap-2">
+                      <img src={opt.file} alt={`${opt.name} ${s}px`} width={s} height={s} style={`width: ${s}px; height: ${s}px;`} />
+                      <span class="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted">{s}px</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline with wordmark -->
+            <div class="mt-6 rounded-xl border border-ink/10 bg-paper p-8">
+              <p class="eyebrow mb-6">In nav (with wordmark)</p>
+              <div class="flex items-center gap-3">
+                <img src={opt.file} alt="" width="33" height="33" />
+                <span class="font-display text-[1.575rem] font-semibold tracking-tight text-ink">
+                  Smokey Wolf <span class="text-muted font-normal">Studio</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,134 @@
+---
+import { strings, type Lang } from '../i18n/strings';
+import type { StoreUrls } from '../data/works';
+
+interface Props {
+  urls?: StoreUrls;
+  lang: Lang;
+  align?: 'start' | 'center';
+}
+
+const { urls, lang, align = 'start' } = Astro.props;
+const s = strings[lang].stores;
+
+// A href starting with "#" is a dummy/coming-soon placeholder.
+const playHref = urls?.play;
+const appHref = urls?.appStore;
+const playSoon = !playHref || playHref.startsWith('#');
+const appSoon = !appHref || appHref.startsWith('#');
+
+const wrapClass = `flex flex-wrap gap-3 ${align === 'center' ? 'justify-center' : ''}`;
+---
+
+{(playHref || appHref) && (
+  <div class={wrapClass}>
+    {/* Google Play */}
+    <a
+      href={playSoon ? '#' : playHref}
+      aria-label="Google Play"
+      target={playSoon ? '_self' : '_blank'}
+      rel="noopener"
+      class={`store-btn ${playSoon ? 'is-soon' : ''}`}
+      {...(playSoon ? { 'aria-disabled': 'true', tabindex: '-1' } : {})}
+    >
+      <svg viewBox="0 0 24 24" class="store-btn__icon" aria-hidden="true">
+        {/* Google Play colored triangle */}
+        <path fill="#34A853" d="M3.6 2.3v19.4l10-9.7L3.6 2.3z" />
+        <path fill="#FBBC04" d="M13.6 12l3.5-3.4 4.2 2.4c.6.3.6 1.2 0 1.5l-4.2 2.4-3.5-3.4z" />
+        <path fill="#EA4335" d="M3.6 21.7l10-9.7-3.5-3.4L3.6 21.7z" />
+        <path fill="#4285F4" d="M3.6 2.3l10 9.7-3.5 3.4L3.6 2.3z" />
+      </svg>
+      <span class="store-btn__text">
+        <span class="store-btn__line1">{s.playLine1}</span>
+        <span class="store-btn__line2">{s.playLine2}</span>
+      </span>
+      {playSoon && <span class="store-btn__badge">{s.soon}</span>}
+    </a>
+
+    {/* App Store */}
+    <a
+      href={appSoon ? '#' : appHref}
+      aria-label="App Store"
+      target={appSoon ? '_self' : '_blank'}
+      rel="noopener"
+      class={`store-btn ${appSoon ? 'is-soon' : ''}`}
+      {...(appSoon ? { 'aria-disabled': 'true', tabindex: '-1' } : {})}
+    >
+      <svg viewBox="0 0 24 24" class="store-btn__icon" aria-hidden="true" fill="currentColor">
+        <path d="M17.05 12.54a4.55 4.55 0 0 1 2.18-3.82 4.7 4.7 0 0 0-3.7-2 4.95 4.95 0 0 0-4.21 2.43 4.95 4.95 0 0 0-4.21-2.43 4.7 4.7 0 0 0-3.94 2.4 11.36 11.36 0 0 0 1.5 8.65c.99 1.5 2.16 3.16 3.72 3.1 1.5-.06 2.06-.97 3.86-.97s2.36.97 3.9.94c1.6-.03 2.62-1.5 3.6-3a13.4 13.4 0 0 0 1.65-3.4 4.4 4.4 0 0 1-2.35-3.9zM14 4.7A4.6 4.6 0 0 0 15.05 1.2a4.65 4.65 0 0 0-3 1.55 4.36 4.36 0 0 0-1.1 3.4A3.84 3.84 0 0 0 14 4.7z" />
+      </svg>
+      <span class="store-btn__text">
+        <span class="store-btn__line1">{s.appLine1}</span>
+        <span class="store-btn__line2">{s.appLine2}</span>
+      </span>
+      {appSoon && <span class="store-btn__badge">{s.soon}</span>}
+    </a>
+  </div>
+)}
+
+<style>
+  .store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1.1rem 0.75rem;
+    border-radius: 999px;
+    background: #14110D;          /* ink */
+    color: #F4F1EB;                /* bone */
+    border: 1px solid #14110D;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    line-height: 1;
+    text-decoration: none;
+    position: relative;
+  }
+  .store-btn:hover {
+    background: #B85C1F;          /* sienna */
+    border-color: #B85C1F;
+  }
+  .store-btn__icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .store-btn__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-align: left;
+  }
+  .store-btn__line1 {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .store-btn__line2 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .store-btn__badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.45rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.7;
+    margin-left: 0.35rem;
+  }
+  .store-btn.is-soon {
+    background: transparent;
+    color: #14110D;
+    border-color: rgba(20, 17, 13, 0.25);
+    cursor: not-allowed;
+  }
+  .store-btn.is-soon:hover {
+    background: transparent;
+    border-color: rgba(20, 17, 13, 0.45);
+    color: #14110D;
+  }
+</style>

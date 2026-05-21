@@ -1,0 +1,204 @@
+---
+import Device from './Device.astro';
+import StoreButtons from './StoreButtons.astro';
+import { strings, type Lang } from '../i18n/strings';
+import { localePath } from '../i18n/utils';
+import type { StoreUrls } from '../data/works';
+
+interface Feature {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  id: string;
+  name: string;
+  tagline: string;
+  status: 'live' | 'beta' | 'review';
+  category: string;
+  platform: string;
+  year: string;
+  intro: string;
+  features: Feature[];
+  storyTitle?: string;
+  story: string[];
+  deviceFill: string;
+  deviceTextColor?: string;
+  devicePreview: string;
+  links?: { label: string; href: string }[];
+  storeUrls?: StoreUrls;
+  prev?: { name: string; slug: string };
+  next?: { name: string; slug: string };
+  lang: Lang;
+}
+
+const {
+  id, name, tagline, status, category, platform, year,
+  intro, features, storyTitle,
+  story,
+  deviceFill, deviceTextColor, devicePreview,
+  links = [], storeUrls, prev, next,
+  lang,
+} = Astro.props;
+
+const s = strings[lang];
+const statusLabel = s.workDetail.status[status];
+const finalStoryTitle = storyTitle ?? s.workDetail.notesTitle;
+---
+
+<!-- Hero -->
+<section class="relative px-6 pt-16 md:px-10 md:pt-24">
+  <div class="mx-auto max-w-7xl">
+    <a href={`${localePath('/', lang)}#works`} class="link-u font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted">
+      {s.workDetail.back}
+    </a>
+
+    <div class="mt-12 grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="eyebrow">{id}</span>
+          <span class={`pill ${status === 'live' ? 'is-live' : ''}`}>
+            <span class="dot"></span>
+            {statusLabel}
+          </span>
+        </div>
+
+        <h1 class="font-display reveal reveal-1 mt-6 text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-ink">
+          {name}
+        </h1>
+
+        <p class="reveal reveal-2 mt-5 max-w-xl text-xl leading-relaxed text-graphite md:text-2xl">
+          {tagline}
+        </p>
+
+        <dl class="reveal reveal-3 mt-12 grid grid-cols-2 gap-y-5 border-y border-ink/10 py-6 font-mono text-[0.7rem] uppercase tracking-[0.18em]">
+          <div>
+            <dt class="text-muted">{s.workDetail.category}</dt>
+            <dd class="mt-1 text-ink">{category}</dd>
+          </div>
+          <div>
+            <dt class="text-muted">{s.workDetail.platform}</dt>
+            <dd class="mt-1 text-ink">{platform}</dd>
+          </div>
+          <div>
+            <dt class="text-muted">{s.workDetail.year}</dt>
+            <dd class="mt-1 text-ink">{year}</dd>
+          </div>
+          <div>
+            <dt class="text-muted">{s.workDetail.studio}</dt>
+            <dd class="mt-1 text-ink">{s.workDetail.studioValue}</dd>
+          </div>
+        </dl>
+
+        {storeUrls && (storeUrls.play || storeUrls.appStore) && (
+          <div class="reveal reveal-3 mt-10">
+            <p class="eyebrow mb-4">{s.stores.eyebrow}</p>
+            <StoreButtons urls={storeUrls} lang={lang} />
+          </div>
+        )}
+      </div>
+
+      <div class="md:col-span-4 md:col-start-9">
+        <div class="reveal reveal-2 mx-auto w-56 md:w-full">
+          <Device name={name} tagline={devicePreview} fill={deviceFill} textColor={deviceTextColor} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="relative px-6 py-20 md:px-10 md:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-3">
+        <p class="eyebrow">{s.workDetail.overview}</p>
+      </div>
+      <div class="md:col-span-8 md:col-start-5">
+        <p class="font-display text-2xl font-medium leading-snug tracking-tight text-ink md:text-3xl">
+          {intro}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="relative px-6 py-20 md:px-10 md:py-24">
+  <div class="mx-auto max-w-7xl">
+    <p class="eyebrow">{s.workDetail.inside}</p>
+    <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+      {s.workDetail.insideTitle}
+    </h2>
+
+    <div class="hairline-strong mt-8"></div>
+
+    <div class="mt-10 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 sm:grid-cols-2">
+      {features.map((f) => (
+        <div class="bg-paper p-7 transition-colors hover:bg-bone">
+          <p class="eyebrow text-sienna">{f.label}</p>
+          <p class="font-display mt-3 text-lg font-medium leading-snug text-ink md:text-xl">
+            {f.value}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="relative px-6 py-20 md:px-10 md:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-3">
+        <p class="eyebrow">{s.workDetail.notes}</p>
+        <h2 class="font-display mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+          {finalStoryTitle}
+        </h2>
+      </div>
+      <div class="md:col-span-8 md:col-start-5">
+        <div class="prose-studio">
+          {story.map((p) => <p>{p}</p>)}
+        </div>
+
+        {links.length > 0 && (
+          <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            {links.map((l) => (
+              <a href={l.href} target="_blank" rel="noopener" class="link-u font-mono text-[0.72rem] uppercase tracking-[0.2em]">
+                {l.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Prev / Next -->
+{(prev || next) && (
+  <section class="relative px-6 py-12 md:px-10">
+    <div class="mx-auto max-w-7xl">
+      <div class="hairline mb-8"></div>
+      <div class="flex items-center justify-between gap-4">
+        {prev ? (
+          <a href={localePath(`/works/${prev.slug}`, lang)} class="group">
+            <p class="eyebrow mb-2">{s.workDetail.prev}</p>
+            <p class="font-display text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-sienna md:text-2xl">
+              {prev.name}
+            </p>
+          </a>
+        ) : <span />}
+
+        {next ? (
+          <a href={localePath(`/works/${next.slug}`, lang)} class="group text-right">
+            <p class="eyebrow mb-2">{s.workDetail.next}</p>
+            <p class="font-display text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-sienna md:text-2xl">
+              {next.name}
+            </p>
+          </a>
+        ) : <span />}
+      </div>
+    </div>
+  </section>
+)}

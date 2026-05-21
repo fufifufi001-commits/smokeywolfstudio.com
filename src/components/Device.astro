@@ -1,0 +1,26 @@
+---
+interface Props {
+  name: string;
+  tagline?: string;
+  fill: string;  // CSS background value (fallback gradient)
+  textColor?: string;
+  image?: string;  // path to screenshot, e.g. /screens/masalanlat-launch.png
+  class?: string;
+}
+const { name, tagline = '', fill, textColor = '#FFFFFF', image, class: klass = '' } = Astro.props;
+---
+
+<div class={`device ${klass}`} style={`--device-fill: ${fill};`} aria-label={`${name} app preview`}>
+  {image ? (
+    <img src={image} alt={`${name} screen`} class="absolute inset-[24px_8px_8px] rounded-[18px] object-cover h-[calc(100%-32px)] w-[calc(100%-16px)]" loading="lazy" />
+  ) : (
+    <div class="device-content" style={`color: ${textColor};`}>
+      <div class="font-mono text-[0.55rem] uppercase tracking-[0.2em] opacity-70">{name}</div>
+      {tagline && (
+        <div class="font-display mt-2 text-[1.05rem] font-semibold leading-tight">
+          {tagline}
+        </div>
+      )}
+    </div>
+  )}
+</div>

@@ -1,0 +1,72 @@
+---
+import StoreButtons from './StoreButtons.astro';
+import { strings } from '../i18n/strings';
+import { getLang, localePath } from '../i18n/utils';
+import { getWork } from '../data/works';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const s = strings[lang];
+const work = getWork(slug);
+if (!work) throw new Error(`Work not found: ${slug}`);
+---
+
+<section class="relative px-6 pt-20 md:px-10 md:pt-28">
+  <div class="mx-auto max-w-4xl text-center">
+    <a href={localePath('/', lang)} class="link-u font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted">
+      {s.download.back}
+    </a>
+
+    <p class="eyebrow reveal reveal-1 mt-12">{s.download.eyebrow}</p>
+
+    <h1 class="font-display reveal reveal-2 mt-5 text-[clamp(3rem,8vw,6rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-ink">
+      {work.name}
+    </h1>
+
+    <p class="reveal reveal-3 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-graphite md:text-xl">
+      {work.tagline[lang]}
+    </p>
+  </div>
+</section>
+
+<section class="relative px-6 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16">
+  <div class="mx-auto max-w-md">
+    <!-- Device mockup with launch screen -->
+    <div class="device reveal reveal-4 mx-auto" style={`--device-fill: ${work.deviceFill}; width: 280px;`}>
+      <img
+        src={work.heroImage}
+        alt={`${work.name} launch screen`}
+        class="absolute inset-[24px_8px_8px] rounded-[18px] object-cover h-[calc(100%-32px)] w-[calc(100%-16px)]"
+        loading="eager"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="device-content" style={`color: ${work.deviceTextColor}; display: none;`}>
+        <div class="font-mono text-[0.6rem] uppercase tracking-[0.18em] opacity-70">{work.name}</div>
+        <div class="font-display mt-1 text-base font-semibold leading-tight">{work.devicePreview}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative px-6 pb-24 md:px-10 md:pb-32">
+  <div class="mx-auto max-w-3xl text-center">
+    <p class="mx-auto max-w-md text-base leading-relaxed text-graphite md:text-lg">
+      {s.download.sub}
+    </p>
+
+    <div class="reveal reveal-5 mt-10 flex justify-center">
+      <StoreButtons urls={work.storeUrls} lang={lang} align="center" />
+    </div>
+
+    <div class="hairline mx-auto mt-16 max-w-xs"></div>
+
+    <a
+      href={localePath(`/works/${work.slug}`, lang)}
+      class="link-u mt-8 inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted"
+    >
+      {s.download.learnMore} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,142 @@
+---
+import WorkCard from './WorkCard.astro';
+import { strings } from '../i18n/strings';
+import { getLang } from '../i18n/utils';
+import { works } from '../data/works';
+
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const s = strings[lang];
+---
+
+<!-- ───────────── Hero ───────────── -->
+<section class="relative px-6 pt-20 md:px-10 md:pt-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-12">
+      <div class="md:col-span-8">
+        <p class="eyebrow reveal reveal-1">{s.home.eyebrow}</p>
+
+        <h1 class="font-display reveal reveal-2 mt-6 text-[clamp(2.75rem,7.5vw,5.75rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-ink">
+          {s.home.titleA}
+          <span class="text-sienna">{s.home.titleSpan}</span>{s.home.titleB}
+        </h1>
+
+        <p class="reveal reveal-3 mt-8 max-w-2xl text-lg leading-relaxed text-graphite md:text-xl">
+          {s.home.sub}
+        </p>
+
+        <div class="reveal reveal-4 mt-10 flex flex-wrap gap-3">
+          <a href="#works" class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-bone transition hover:bg-sienna">
+            {s.home.ctaWork} <span aria-hidden="true">→</span>
+          </a>
+          <a href={lang === 'tr' ? '/about' : '/en/about'} class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-ink transition hover:border-ink">
+            {s.home.ctaAbout}
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="reveal reveal-3 grid grid-cols-2 gap-3 sm:gap-4 md:max-w-none">
+          {works.slice(0, 4).map((w) => (
+            <a
+              href={lang === 'tr' ? `/get/${w.slug}` : `/en/get/${w.slug}`}
+              aria-label={`${w.name} — ${lang === 'tr' ? 'İndir' : 'Download'}`}
+              class="block transition hover:-translate-y-1"
+            >
+              <div class="device" style={`--device-fill: ${w.deviceFill};`}>
+                <img src={w.heroImage} alt={`${w.name} launch screen`}
+                     class="absolute inset-[24px_8px_8px] rounded-[18px] object-cover h-[calc(100%-32px)] w-[calc(100%-16px)]"
+                     loading="lazy"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="device-content" style={`color: ${w.deviceTextColor}; display: none;`}>
+                  <div class="font-mono text-[0.5rem] uppercase tracking-[0.18em] opacity-70">{w.name}</div>
+                  <div class="font-display mt-1 text-[0.85rem] font-semibold leading-tight">{w.devicePreview}</div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="reveal reveal-5 mt-20 grid grid-cols-2 gap-y-6 border-y border-ink/10 py-8 md:grid-cols-4">
+      <div>
+        <p class="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">04</p>
+        <p class="eyebrow mt-1">{s.home.stats.products}</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">02</p>
+        <p class="eyebrow mt-1">{s.home.stats.livePlay}</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">100+</p>
+        <p class="eyebrow mt-1">{s.home.stats.hoursPerShip}</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">01</p>
+        <p class="eyebrow mt-1">{s.home.stats.studio}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Works ───────────── -->
+<section id="works" class="relative px-6 py-24 md:px-10 md:py-32">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex items-end justify-between">
+      <div>
+        <p class="eyebrow">{s.home.worksEyebrow}</p>
+        <h2 class="font-display mt-3 text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+          {s.home.worksTitle}
+        </h2>
+      </div>
+      <p class="hidden font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted md:block">
+        {s.home.worksUpdated}
+      </p>
+    </div>
+
+    <div class="hairline-strong mt-8"></div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {works.map((w) => (
+        <WorkCard
+          id={w.id}
+          slug={w.slug}
+          name={w.name}
+          tagline={w.tagline[lang]}
+          category={w.category[lang]}
+          status={w.status}
+          deviceFill={w.deviceFill}
+          deviceTextColor={w.deviceTextColor}
+          devicePreview={w.devicePreview}
+          deviceImage={w.cardImage}
+          lang={lang}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── About strip ───────────── -->
+<section class="relative px-6 py-24 md:px-10 md:py-32">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="eyebrow">{s.home.aboutEyebrow}</p>
+        <h2 class="font-display mt-3 text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+          {s.home.aboutTitle}
+        </h2>
+      </div>
+
+      <div class="md:col-span-7 md:col-start-6">
+        <p class="text-xl leading-relaxed text-graphite md:text-2xl">
+          {s.home.aboutBody}
+        </p>
+
+        <a href={lang === 'tr' ? '/about' : '/en/about'} class="link-u mt-10 inline-flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.2em]">
+          {s.home.aboutCta} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
