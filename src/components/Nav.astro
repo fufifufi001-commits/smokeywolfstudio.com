@@ -12,15 +12,15 @@ const alt = altPath(Astro.url.pathname, lang);
 ---
 
 <header class="relative z-20 border-b border-ink/8">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
-    <a href={localePath('/', lang)} class="group flex items-center gap-3" aria-label="Smokey Wolf Studio">
-      <img src="/logo-mark.png" alt="" width="128" height="128" class="h-32 w-32 transition-transform group-hover:scale-105" />
-      <span class="font-display text-[2.25rem] font-semibold tracking-tight text-ink">
+  <div class="mx-auto flex max-w-7xl flex-col items-start gap-3 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-y-3 sm:px-6 sm:py-5 md:flex-nowrap md:px-10">
+    <a href={localePath('/', lang)} class="group flex items-center gap-2 sm:gap-3" aria-label="Smokey Wolf Studio">
+      <img src="/logo-mark.png" alt="" width="128" height="128" class="h-10 w-10 transition-transform group-hover:scale-105 sm:h-16 sm:w-16 md:h-32 md:w-32" />
+      <span class="font-display text-lg font-semibold leading-tight tracking-tight text-ink sm:text-2xl md:text-[2.25rem]">
         Smokey Wolf <span class="text-muted font-normal">Studio</span>
       </span>
     </a>
 
-    <ul class="flex items-center gap-5 font-mono text-[1.08rem] uppercase tracking-[0.2em] md:gap-7">
+    <ul class="flex w-full flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] sm:w-auto sm:gap-5 sm:text-[1.08rem] sm:tracking-[0.2em] md:gap-7">
       <li>
         <a href={`${localePath('/', lang)}#works`} class={`link-u ${active === 'work' ? 'active' : ''}`}>{s.nav.work}</a>
       </li>
@@ -30,7 +30,7 @@ const alt = altPath(Astro.url.pathname, lang);
       <li class="hidden sm:block">
         <a href="mailto:hello@smokeywolfstudio.com" class="link-u">{s.nav.contact}</a>
       </li>
-      <li class="flex items-center gap-1.5 border-l border-ink/15 pl-4 text-[0.85rem]" aria-label={s.nav.langLabel}>
+      <li class="flex items-center gap-1.5 border-l border-ink/15 pl-3 text-[0.7rem] sm:pl-4 sm:text-[0.85rem]" aria-label={s.nav.langLabel}>
         <span class={lang === 'tr' ? 'text-ink' : 'text-muted'} aria-current={lang === 'tr' ? 'true' : 'false'}>
           {lang === 'tr' ? 'TR' : (<a href={alt.href} class="link-u">TR</a>)}
         </span>
