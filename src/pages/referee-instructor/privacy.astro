@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Referee Instructor uygulamasının gizlilik politikası (Play Store bağlantısı bu sayfaya verilir).
+// Tek sayfada İngilizce + Türkçe.
+const guncelleme = '8 December 2026 / 8 Aralık 2026';
+---
+
+<Layout
+  title="Referee Instructor — Privacy Policy / Gizlilik Politikası — Smokey Wolf Studio"
+  description="Privacy policy of the Referee Instructor app by Smokey Wolf Studio."
+>
+  <section class="relative px-6 pt-16 md:px-10 md:pt-24 pb-24">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow">Referee Instructor</p>
+      <h1 class="font-display mt-6 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+        Privacy Policy
+      </h1>
+      <p class="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">Last updated: {guncelleme}</p>
+      <div class="hairline-strong mt-10"></div>
+
+      <div class="prose-studio mt-10">
+        <p>
+          Referee Instructor ("the app") is published by Smokey Wolf Studio. The app answers questions about swimming
+          competition rules using documents that World Aquatics publishes openly. It is not an official World Aquatics app.
+          This policy explains what data the app processes.
+        </p>
+
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Your question and the chosen language.</strong> They are sent to our server to produce an answer.</li>
+          <li>
+            <strong>A random device identifier.</strong> The app creates a random ID on first launch. It is not linked to your
+            name, account, phone number or advertising ID. It is used only to apply the daily question limit.
+          </li>
+          <li>
+            <strong>IP address.</strong> Our server uses it, together with the device identifier, to apply daily limits and
+            prevent abuse.
+          </li>
+        </ul>
+        <p>
+          The app does not ask for an account, does not collect your name, e-mail, contacts, location, photos or microphone,
+          and contains no advertising or analytics SDKs.
+        </p>
+
+        <h2>How questions are answered</h2>
+        <p>
+          To produce an answer, the text of your question (without the device identifier or IP address) is sent to
+          AI service providers: Google (Gemini API), Groq and Cloudflare (Workers AI). These providers process the text
+          under their own terms. Our server runs on Cloudflare.
+        </p>
+
+        <h2>Storage</h2>
+        <p>
+          Questions and answers are kept on our server so that repeated questions can be answered faster and the service can
+          be improved. These records are stored with the random device identifier only. Your question history in the app is
+          stored on your device; you can delete it at any time from the History screen. Uninstalling the app removes it.
+        </p>
+
+        <h2>Sharing</h2>
+        <p>We do not sell or share your data with third parties other than the service providers listed above.</p>
+
+        <h2>Children</h2>
+        <p>The app is intended for referees, coaches and swimmers and is not directed at children under 13.</p>
+
+        <h2>Your rights and contact</h2>
+        <p>
+          For questions or deletion requests, write to
+          <a href="mailto:destek@smokeywolfstudio.com">destek@smokeywolfstudio.com</a>.
+        </p>
+
+        <div class="hairline-strong my-14"></div>
+
+        <h1 class="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+          Gizlilik Politikası
+        </h1>
+
+        <p>
+          Referee Instructor ("uygulama") Smokey Wolf Studio tarafından yayımlanır. Uygulama, yüzme yarışma kurallarıyla ilgili
+          soruları World Aquatics'in herkese açık yayımladığı belgelere dayanarak cevaplar. Resmi bir World Aquatics uygulaması
+          değildir. Bu politika uygulamanın hangi verileri işlediğini açıklar.
+        </p>
+
+        <h2>Toplanan veriler</h2>
+        <ul>
+          <li><strong>Sorunuz ve seçtiğiniz dil.</strong> Cevap üretilmesi için sunucumuza gönderilir.</li>
+          <li>
+            <strong>Rastgele cihaz kimliği.</strong> Uygulama ilk açılışta rastgele bir kimlik oluşturur. Bu kimlik adınız,
+            hesabınız, telefon numaranız veya reklam kimliğinizle ilişkili değildir; yalnızca günlük soru sınırı için kullanılır.
+          </li>
+          <li><strong>IP adresi.</strong> Sunucumuz günlük sınırları uygulamak ve kötüye kullanımı önlemek için kullanır.</li>
+        </ul>
+        <p>
+          Uygulama hesap istemez; adınızı, e-postanızı, rehberinizi, konumunuzu, fotoğraflarınızı veya mikrofonunuzu toplamaz;
+          reklam ya da analiz yazılımı içermez.
+        </p>
+
+        <h2>Sorular nasıl cevaplanır</h2>
+        <p>
+          Cevap üretmek için sorunuzun metni (cihaz kimliği ve IP adresi olmadan) yapay zekâ hizmet sağlayıcılarına iletilir:
+          Google (Gemini API), Groq ve Cloudflare (Workers AI). Bu sağlayıcılar metni kendi koşulları çerçevesinde işler.
+          Sunucumuz Cloudflare üzerinde çalışır.
+        </p>
+
+        <h2>Saklama</h2>
+        <p>
+          Tekrarlanan sorulara daha hızlı cevap verebilmek ve hizmeti iyileştirmek için sorular ve cevaplar sunucumuzda,
+          yalnızca rastgele cihaz kimliğiyle birlikte saklanır. Uygulamadaki soru geçmişiniz cihazınızda tutulur; Geçmiş
+          ekranından istediğiniz zaman silebilirsiniz. Uygulamayı kaldırdığınızda bu geçmiş de silinir.
+        </p>
+
+        <h2>Paylaşım</h2>
+        <p>Verilerinizi yukarıda sayılan hizmet sağlayıcılar dışında kimseyle paylaşmayız ve satmayız.</p>
+
+        <h2>Çocuklar</h2>
+        <p>Uygulama hakemler, antrenörler ve sporcular içindir; 13 yaş altı çocuklara yönelik değildir.</p>
+
+        <h2>Haklarınız ve iletişim</h2>
+        <p>
+          Sorularınız veya silme talepleriniz için
+          <a href="mailto:destek@smokeywolfstudio.com">destek@smokeywolfstudio.com</a> adresine yazabilirsiniz.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
