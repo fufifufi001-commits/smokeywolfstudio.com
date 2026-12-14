@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Kozmetify gizlilik politikası (Play Store bağlantısı bu sayfaya verilir).
+// Eski adres: fufifufi001-commits.github.io/kozmetify/privacy.html
+const guncelleme = '14 Aralık 2026';
+---
+
+<Layout
+  title="Kozmetify — Gizlilik Politikası — Smokey Wolf Studio"
+  description="Smokey Wolf Studio tarafından yayımlanan Kozmetify uygulamasının gizlilik politikası."
+>
+  <section class="relative px-6 pt-16 md:px-10 md:pt-24 pb-24">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow">Kozmetify</p>
+      <h1 class="font-display mt-6 text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+        Gizlilik Politikası
+      </h1>
+      <p class="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">Son güncelleme: {guncelleme}</p>
+      <div class="hairline-strong mt-10"></div>
+
+      <div class="prose-studio mt-10">
+        <h2>1. Genel bakış</h2>
+        <p>
+          Kozmetify, kozmetik, bakım ve temizlik ürünlerinin fiyatlarını karşılaştırmanıza yardımcı olan bir mobil
+          uygulamadır ve Smokey Wolf Studio tarafından yayımlanır. Bu gizlilik politikası, uygulamayı kullanırken hangi
+          verilerin toplandığı ve nasıl kullanıldığı hakkında sizi bilgilendirir.
+        </p>
+
+        <h2>2. Toplanan veriler</h2>
+        <ul>
+          <li>
+            <strong>Cihaz kimliği:</strong> Anonim bir cihaz kimliği (UUID) oluşturulur. Bu kimlik hesap yönetimi, Pro üyelik
+            durumu ve kullanım sınırları için kullanılır. Kişisel bilgilerinizle ilişkilendirilmez.
+          </li>
+          <li>
+            <strong>Kullanım verileri:</strong> Günlük arama sayısı, kullanılan özellikler gibi anonim istatistikler
+            toplanabilir.
+          </li>
+          <li>
+            <strong>Kamera erişimi:</strong> Yalnızca ürün fotoğrafı çekme ve barkod tarama için kullanılır. Fotoğraflar
+            sunucuya yalnızca ürün tanıma amacıyla gönderilir ve saklanmaz.
+          </li>
+          <li>
+            <strong>Reklam verileri:</strong> Google AdMob, reklam göstermek için reklam kimliği (Advertising ID), cihaz
+            bilgileri (model, işletim sistemi) ve genel konum (IP tabanlı, hassas değil) verilerini toplayabilir.
+          </li>
+        </ul>
+
+        <h2>3. Toplanmayan veriler</h2>
+        <p>Kozmetify aşağıdaki verileri toplamaz:</p>
+        <ul>
+          <li>Ad, soyad, e-posta, telefon numarası gibi kişisel bilgiler</li>
+          <li>Konum verileri</li>
+          <li>Kişi listesi veya rehber bilgileri</li>
+          <li>Finansal bilgiler veya ödeme verileri</li>
+        </ul>
+
+        <h2>4. Üçüncü taraf hizmetleri</h2>
+        <ul>
+          <li>
+            <strong>Google AdMob:</strong> Ücretsiz sürümde reklam göstermek için kullanılır. AdMob, reklam sunmak amacıyla
+            cihaz kimliği, cihaz bilgileri ve genel konum (IP tabanlı) gibi verileri toplayabilir. Ayrıntılar için:
+            <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a>
+          </li>
+          <li>
+            <strong>Google Play Faturalandırma:</strong> Pro üyelik satın alımları tamamen Google Play üzerinden yapılır.
+            Kart veya ödeme bilgileriniz bize iletilmez. Aboneliğinizi Google Play ayarlarından istediğiniz zaman iptal
+            edebilirsiniz.
+          </li>
+          <li>
+            <strong>Groq API:</strong> Ürün fotoğrafı tanıma ve ürün bilgisi analizi için yapay zekâ hizmeti olarak
+            kullanılır. Fotoğraflar ve metinler işlendikten sonra tarafımızdan saklanmaz.
+            <a href="https://groq.com/privacy-policy/" rel="noopener">Groq Gizlilik Politikası</a>
+          </li>
+          <li>
+            <strong>Open Beauty Facts / Open Food Facts:</strong> Barkod sorgulama için kullanılır. Açık kaynaklı
+            veritabanlarıdır.
+          </li>
+          <li>
+            <strong>Supabase:</strong> Kullanıcı rolü, Pro üyelik durumu ve kullanım sınırları için kullanılır. Veriler AB
+            (Frankfurt) sunucularında saklanır.
+          </li>
+        </ul>
+
+        <h2>5. Mağaza web siteleri</h2>
+        <p>
+          Kozmetify, fiyat karşılaştırma amacıyla Gratis, Rossmann, Watsons ve Eve mağazalarının herkese açık web
+          sitelerini uygulama içinde görüntüler. Bu sitelerdeki içerik ilgili mağazalara aittir. Kozmetify bu sitelerden
+          veri çekmez, depolamaz veya yeniden yayımlamaz.
+        </p>
+
+        <h2>6. Veri saklama</h2>
+        <p>
+          Arama geçmişi, ürün dolabı ve kampanya alarmları yalnızca cihazınızda (yerel depolama) saklanır. Sunucularımızda
+          kişisel arama geçmişiniz tutulmaz. Uygulamayı kaldırdığınızda bu veriler silinir.
+        </p>
+
+        <h2>7. Çocukların gizliliği</h2>
+        <p>Kozmetify 13 yaşından küçük çocuklara yönelik değildir ve bilerek bu yaş grubundan veri toplamaz.</p>
+
+        <h2>8. Değişiklikler</h2>
+        <p>
+          Bu politika zaman zaman güncellenebilir. Güncel sürüm her zaman bu sayfada, yeni tarihiyle yayımlanır.
+        </p>
+
+        <h2>9. İletişim</h2>
+        <p>
+          Sorularınız veya silme talepleriniz için
+          <a href="mailto:destek@smokeywolfstudio.com">destek@smokeywolfstudio.com</a> adresine yazabilirsiniz.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
